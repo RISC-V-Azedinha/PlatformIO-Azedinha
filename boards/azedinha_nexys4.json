@@ -5,13 +5,41 @@
     "march": "rv32im_zicsr",
     "mabi": "ilp32"
   },
-  "frameworks": ["azedinha-baremetal", "azedinha-freertos"],
+  "debug": {
+    "default_tools": [
+      "azedinha"
+    ],
+    "onboard_tools": [
+      "azedinha"
+    ],
+    "tools": {
+      "azedinha": {
+        "server": {
+          "package": "framework-azedinha",
+          "executable": "$PYTHONEXE",
+          "arguments": [
+            "$PACKAGE_DIR/tools/gdbserver.py",
+            "--uma-vez"
+          ],
+          "ready_pattern": "Esperando o GDB"
+        },
+        "port": ":3333",
+        "init_break": "tbreak main"
+      }
+    }
+  },
+  "frameworks": [
+    "azedinha-baremetal",
+    "azedinha-freertos"
+  ],
   "name": "RISC-V Azedinha (Nexys 4)",
   "upload": {
     "maximum_ram_size": 260096,
     "maximum_size": 260096,
     "protocol": "azedinha-uart",
-    "protocols": ["azedinha-uart"],
+    "protocols": [
+      "azedinha-uart"
+    ],
     "speed": 921600
   },
   "url": "https://digilent.com/reference/programmable-logic/nexys-4/start",

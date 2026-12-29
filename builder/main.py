@@ -19,7 +19,7 @@ PREFIXO = "riscv-none-elf-"
 
 env.Replace(
     AR=PREFIXO + "gcc-ar",
-    AS=PREFIXO + "as",
+    AS=PREFIXO + "gcc",       # o gcc monta os .s e aceita as flags de depuração (-g2, -Og) do pio debug
     CC=PREFIXO + "gcc",
     CXX=PREFIXO + "g++",
     GDB=PREFIXO + "gdb",
@@ -35,7 +35,7 @@ env.Replace(
 )
 
 env.Append(
-    ASFLAGS=["-march=" + MARCH, "-mabi=" + MABI],
+    ASFLAGS=["-c", "-march=" + MARCH, "-mabi=" + MABI],
     ASPPFLAGS=["-march=" + MARCH, "-mabi=" + MABI, "-x", "assembler-with-cpp"],
     CCFLAGS=[
         "-march=" + MARCH,
