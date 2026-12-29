@@ -1,0 +1,38 @@
+{
+  "name": "azedinha",
+  "title": "RISC-V Azedinha",
+  "description": "SoC RISC-V Azedinha em FPGA (núcleo RV32IM, NPU, FreeRTOS): HAL, FreeRTOS e envio de programas pela UART",
+  "homepage": "https://risc-v-azedinha.github.io/RISC-V/",
+  "license": "MIT",
+  "keywords": ["dev-platform", "risc-v", "fpga", "freertos", "npu"],
+  "engines": {
+    "platformio": "^6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RISC-V-Azedinha/platform-azedinha.git"
+  },
+  "version": "0.1.0",
+  "frameworks": {
+    "azedinha-baremetal": {
+      "package": "framework-azedinha",
+      "script": "builder/frameworks/azedinha.py"
+    },
+    "azedinha-freertos": {
+      "package": "framework-azedinha",
+      "script": "builder/frameworks/azedinha.py"
+    }
+  },
+  "packages": {
+    "toolchain-riscv": {
+      "type": "toolchain",
+      "owner": "platformio",
+      "version": "~1.130200.0"
+    },
+    "framework-azedinha": {
+      "type": "framework",
+      "optional": true,
+      "version": "https://github.com/RISC-V-Azedinha/RISC-V/releases/download/v2.1.0/framework-azedinha-2.1.0.tar.gz"
+    }
+  }
+}

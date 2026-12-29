@@ -1,0 +1,19 @@
+{
+  "build": {
+    "f_cpu": "100000000L",
+    "mcu": "rv32im",
+    "march": "rv32im_zicsr",
+    "mabi": "ilp32"
+  },
+  "frameworks": ["azedinha-baremetal", "azedinha-freertos"],
+  "name": "RISC-V Azedinha (Nexys 4)",
+  "upload": {
+    "maximum_ram_size": 260096,
+    "maximum_size": 260096,
+    "protocol": "azedinha-uart",
+    "protocols": ["azedinha-uart"],
+    "speed": 921600
+  },
+  "url": "https://digilent.com/reference/programmable-logic/nexys-4/start",
+  "vendor": "Digilent"
+}
