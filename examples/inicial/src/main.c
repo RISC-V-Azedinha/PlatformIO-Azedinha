@@ -46,7 +46,8 @@ static void tarefa_tela(void *arg) {
     tela_texto_centrado(14, "RISC-V Azedinha", COR_TEXTO, 2);
     tela_texto_centrado(170, "Edite src/main.c e envie de novo:", COR_TEXTO, 1);
     tela_texto_centrado(184, "pio run -t upload -t monitor", COR_DESTAQUE, 1);
-    tela_texto_centrado(214, "Documentação: risc-v-azedinha.github.io/PlatformIO-Azedinha", COR_DISCRETA, 1);
+    tela_texto_centrado(206, "Documentação:", COR_DISCRETA, 1);
+    tela_texto_centrado(218, "risc-v-azedinha.github.io/PlatformIO-Azedinha", COR_DISCRETA, 1);
 
     uint8_t angulo = 0;
     uint32_t mostrado = UINT32_MAX;
