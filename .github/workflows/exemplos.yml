@@ -38,7 +38,9 @@ jobs:
           git clone --depth 1 https://github.com/RISC-V-Azedinha/RISC-V.git soc
           git -C soc submodule update --init --depth 1 sw/third_party/FreeRTOS-Kernel
           python3 soc/scripts/empacota_pio.py --versao 0.0.0-main --saida "$RUNNER_TEMP"
-          echo "PACOTE=-O platform_packages=framework-azedinha@file://$RUNNER_TEMP/framework-azedinha-0.0.0-main.tar.gz" >> "$GITHUB_ENV"
+          # O pio run não tem opção para trocar um pacote: a seção comum [env] vale para todos os ambientes
+          printf '\n[env]\nplatform_packages = framework-azedinha@file://%s\n' \
+            "$RUNNER_TEMP/framework-azedinha-0.0.0-main.tar.gz" >> examples/${{ matrix.exemplo }}/platformio.ini
 
       - name: Compila
-        run: pio run -d examples/${{ matrix.exemplo }} $PACOTE
+        run: pio run -d examples/${{ matrix.exemplo }}
