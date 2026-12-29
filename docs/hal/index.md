@@ -13,7 +13,8 @@ A **HAL** (*Hardware Abstraction Layer*) é a camada de software que esconde os 
 | `hal/hal_irq.h`, `hal/hal_plic.h`, `irq/irq_dispatch.c` | [Interrupções](interrupcoes.md): CSRs, PLIC e o tratador central |
 | `hal/hal_dma.h` | [DMA](dma.md): cópias de memória e transferências para portas FIFO |
 | `hal/hal_vga.h` | [VGA](vga.md): *framebuffer* de 320×240 |
-| `hal/hal_npu.h` | [NPU](npu.md): uso básico do acelerador |
+| `hal/hal_npu.h` | [NPU](npu.md): uso básico e programas de descritores |
+| `hal/hal_soc.h` | [Identificação do SoC](soc.md): versão, núcleo e periféricos do *bitstream* |
 | `hal/hal_os.h` | [Sincronização e RTOS](sincronizacao.md): mutex e semáforo, com e sem o FreeRTOS |
 | `math_ops.h` | [Aritmética em software](aritmetica.md): multiplicação e divisão sem a extensão M |
 
