@@ -27,18 +27,19 @@ pio run -t upload -t monitor
 | Compilador | `platformio/toolchain-riscv` (GCC 13.2, xPack) |
 | Envio | Pela UART, com o *bootloader* da placa (`upload_protocol = azedinha-uart`) |
 
-A documentação completa (configuração, substituição do `FreeRTOSConfig.h` e do `soc_config.h`, envio para o cartão microSD) está em [PlatformIO](https://risc-v-azedinha.github.io/RISC-V/latest/software/platformio/), e a da HAL, em [HAL](https://risc-v-azedinha.github.io/RISC-V/latest/hal/).
+**Documentação: <https://risc-v-azedinha.github.io/platform-azedinha/>**: instalação, primeiro projeto, a placa, a HAL de cada periférico e o FreeRTOS.
 
 ## Exemplos
 
 | Exemplo | *Framework* | O que faz |
 |---|---|---|
+| [`inicial`](examples/inicial) | `azedinha-freertos` | Tela de boas-vindas: logo animado na VGA, LEDs, *display* e console na UART. Ponto de partida de um projeto novo |
 | [`blink`](examples/blink) | `azedinha-baremetal` | Percorre os LEDs e conta as voltas na UART |
 | [`freertos-tarefas`](examples/freertos-tarefas) | `azedinha-freertos` | Cinco tarefas: console pela UART, LEDs, relatório e carga |
 | [`freertos-hal`](examples/freertos-hal) | `azedinha-freertos` | Três tarefas dividem o DMA e a UART; termina com `RTOS PASS` (digite `ok` quando pedir) |
 
 ```bash
-cd examples/freertos-tarefas
+cd examples/inicial
 pio run -t upload -t monitor
 ```
 

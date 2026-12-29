@@ -1,0 +1,122 @@
+site_name: RISC-V Azedinha para firmware
+site_description: Programas em C para o SoC RISC-V Azedinha com o PlatformIO, a HAL e o FreeRTOS.
+site_url: https://risc-v-azedinha.github.io/platform-azedinha/
+repo_name: platform-azedinha
+repo_url: https://github.com/RISC-V-Azedinha/platform-azedinha
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; RISC-V-Azedinha
+
+theme:
+  name: material
+  language: pt-BR
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Mudar para modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para modo claro
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      title: Nesta página
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search:
+      lang: pt
+  - git-revision-date-localized:
+      type: datetime
+      locale: pt
+      fallback_to_build_date: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascript/mathjax.js
+  - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/RISC-V-Azedinha/platform-azedinha
+    - icon: material/chip
+      link: https://risc-v-azedinha.github.io/RISC-V/
+      name: Documentação do SoC
+
+nav:
+  - Início: index.md
+  - Começando:
+      - Instalação: comecando/instalacao.md
+      - Primeiro projeto: comecando/primeiro-projeto.md
+      - Configuração: comecando/configuracao.md
+      - Problemas comuns: comecando/problemas.md
+  - A placa: placa.md
+  - HAL:
+      - Visão geral: hal/index.md
+      - GPIO: hal/gpio.md
+      - UART e UART2: hal/uart.md
+      - Temporizador: hal/temporizador.md
+      - Interrupções: hal/interrupcoes.md
+      - Sincronização: hal/sincronizacao.md
+      - DMA: hal/dma.md
+      - VGA: hal/vga.md
+      - NPU: hal/npu.md
+      - Aritmética: hal/aritmetica.md
+  - FreeRTOS: freertos.md
+  - Exemplos: exemplos.md
