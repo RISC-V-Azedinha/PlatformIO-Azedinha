@@ -47,4 +47,4 @@ Para entender como o processador e os periféricos são feitos por dentro, veja 
 | `freertos-tarefas` | `azedinha-freertos` | Cinco tarefas: console, LEDs, relatório periódico e duas de carga |
 | `freertos-hal` | `azedinha-freertos` | Três tarefas dividem o DMA e a UART; termina com `RTOS PASS` |
 
-Os exemplos ficam em [`examples/`](https://github.com/RISC-V-Azedinha/platform-azedinha/tree/main/examples) no repositório da plataforma. Veja [Exemplos](exemplos.md).
+Os exemplos ficam em [`examples/`](https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha/tree/main/examples) no repositório da plataforma. Veja [Exemplos](exemplos.md).

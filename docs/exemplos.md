@@ -1,14 +1,14 @@
 # Exemplos
 
-Os exemplos ficam em [`examples/`](https://github.com/RISC-V-Azedinha/platform-azedinha/tree/main/examples). Para rodar um:
+Os exemplos ficam em [`examples/`](https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha/tree/main/examples). Para rodar um:
 
 ```bash
-git clone --depth 1 https://github.com/RISC-V-Azedinha/platform-azedinha.git
-cd platform-azedinha/examples/inicial
+git clone --depth 1 https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
+cd PlatformIO-Azedinha/examples/inicial
 pio run -t upload -t monitor
 ```
 
-Os `platformio.ini` dos exemplos usam `platform = azedinha`, a plataforma já instalada. Se o PlatformIO não a encontrar, instale-a com `pio pkg install -g -p https://github.com/RISC-V-Azedinha/platform-azedinha.git`, ou troque a linha pelo endereço.
+Os `platformio.ini` dos exemplos usam `platform = azedinha`, a plataforma já instalada. Se o PlatformIO não a encontrar, instale-a com `pio pkg install -g -p https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git`, ou troque a linha pelo endereço.
 
 ## `inicial`
 

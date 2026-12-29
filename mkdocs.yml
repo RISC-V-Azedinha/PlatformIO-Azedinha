@@ -1,8 +1,8 @@
 site_name: RISC-V Azedinha para firmware
 site_description: Programas em C para o SoC RISC-V Azedinha com o PlatformIO, a HAL e o FreeRTOS.
-site_url: https://risc-v-azedinha.github.io/platform-azedinha/
-repo_name: platform-azedinha
-repo_url: https://github.com/RISC-V-Azedinha/platform-azedinha
+site_url: https://risc-v-azedinha.github.io/PlatformIO-Azedinha/
+repo_name: PlatformIO-Azedinha
+repo_url: https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; RISC-V-Azedinha
 
@@ -94,7 +94,7 @@ extra_javascript:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/RISC-V-Azedinha/platform-azedinha
+      link: https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha
     - icon: material/chip
       link: https://risc-v-azedinha.github.io/RISC-V/
       name: Documentação do SoC

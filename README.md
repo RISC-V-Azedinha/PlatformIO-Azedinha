@@ -1,6 +1,6 @@
 # RISC-V Azedinha: plataforma do PlatformIO
 
-[![Exemplos](https://github.com/RISC-V-Azedinha/platform-azedinha/actions/workflows/exemplos.yml/badge.svg)](https://github.com/RISC-V-Azedinha/platform-azedinha/actions/workflows/exemplos.yml)
+[![Exemplos](https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha/actions/workflows/exemplos.yml/badge.svg)](https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha/actions/workflows/exemplos.yml)
 
 Plataforma do [PlatformIO](https://platformio.org/) para o [SoC RISC-V Azedinha](https://github.com/RISC-V-Azedinha/RISC-V): núcleo RV32IM com NPU, numa FPGA Nexys A7 ou Nexys 4. Compila, envia e monitora firmware com a HAL do SoC e o FreeRTOS, no VS Code ou no terminal.
 
@@ -10,7 +10,7 @@ A placa precisa estar gravada com o *bitstream* de uma [release do SoC](https://
 
 ```ini
 [env:nexys_a7]
-platform  = https://github.com/RISC-V-Azedinha/platform-azedinha.git
+platform  = https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
 board     = azedinha_nexys_a7
 framework = azedinha-freertos        ; ou azedinha-baremetal
 monitor_speed = 921600
@@ -27,7 +27,7 @@ pio run -t upload -t monitor
 | Compilador | `platformio/toolchain-riscv` (GCC 13.2, xPack) |
 | Envio | Pela UART, com o *bootloader* da placa (`upload_protocol = azedinha-uart`) |
 
-**Documentação: <https://risc-v-azedinha.github.io/platform-azedinha/>**: instalação, primeiro projeto, a placa, a HAL de cada periférico e o FreeRTOS.
+**Documentação: <https://risc-v-azedinha.github.io/PlatformIO-Azedinha/>**: instalação, primeiro projeto, a placa, a HAL de cada periférico e o FreeRTOS.
 
 ## Exemplos
 

@@ -7,21 +7,21 @@ O jeito mais rápido de começar é copiar o projeto `inicial`, que já mostra a
 === "VS Code"
 
     1. Abra a **PIO Home** (ícone da casa na barra de status do PlatformIO).
-    2. *Platforms* → *Advanced Installation*, cole `https://github.com/RISC-V-Azedinha/platform-azedinha.git` e instale.
+    2. *Platforms* → *Advanced Installation*, cole `https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git` e instale.
     3. *Projects & Configuration* → *Create New Project*… ou, para partir do projeto inicial, *Project Examples*, escolha `azedinha: inicial` e *Import*.
 
 === "Terminal"
 
     ```bash
-    git clone --depth 1 https://github.com/RISC-V-Azedinha/platform-azedinha.git
-    cp -r platform-azedinha/examples/inicial meu-projeto
+    git clone --depth 1 https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
+    cp -r PlatformIO-Azedinha/examples/inicial meu-projeto
     cd meu-projeto
     ```
 
     No `platformio.ini` copiado, troque `platform = azedinha` pelo endereço da plataforma, para o projeto funcionar em qualquer computador:
 
     ```ini
-    platform = https://github.com/RISC-V-Azedinha/platform-azedinha.git
+    platform = https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
     ```
 
 O projeto fica assim:
@@ -38,7 +38,7 @@ meu-projeto/
 
 ```ini
 [env:nexys_a7]
-platform  = https://github.com/RISC-V-Azedinha/platform-azedinha.git
+platform  = https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
 board     = azedinha_nexys_a7          ; ou azedinha_nexys4
 framework = azedinha-freertos          ; ou azedinha-baremetal, sem FreeRTOS
 monitor_speed = 921600

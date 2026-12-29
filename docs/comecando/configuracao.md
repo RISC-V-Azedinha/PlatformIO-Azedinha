@@ -18,7 +18,7 @@ Exemplo, com otimização para tamanho e o programa gravado no cartão:
 
 ```ini
 [env:nexys_a7]
-platform  = https://github.com/RISC-V-Azedinha/platform-azedinha.git
+platform  = https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
 board     = azedinha_nexys_a7
 framework = azedinha-freertos
 monitor_speed = 921600
