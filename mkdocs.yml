@@ -118,6 +118,7 @@ nav:
       - VGA: hal/vga.md
       - NPU: hal/npu.md
       - Aritmética: hal/aritmetica.md
+      - Identificação do SoC: hal/soc.md
   - FreeRTOS: freertos.md
   - Depuração com o GDB: depuracao.md
   - Exemplos: exemplos.md
