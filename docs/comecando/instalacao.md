@@ -57,6 +57,16 @@ O PlatformIO envia o programa para o *bootloader* do SoC, que precisa já estar 
 Com o SoC gravado, o *bootloader* fica esperando um programa pela UART (ou carrega o que estiver gravado no cartão microSD).
 
 !!! tip "Use o *bitstream* da mesma release"
-    A plataforma usa a HAL de uma release específica do SoC, indicada no [README da plataforma](https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha#readme). Grave o *bitstream* dessa release: a HAL conhece os periféricos e o mapa de memória daquele *hardware*.
+    A plataforma usa a HAL de uma release específica do SoC: a do pacote `framework-azedinha` que o `platform.json` indica (hoje, a v2.2.0). Grave o *bitstream* dessa release, porque a HAL conhece os periféricos e o mapa de memória daquele *hardware*. Quando o *hardware* não muda entre duas releases, as notas da mais nova avisam: a v2.2.0, por exemplo, usa o mesmo *bitstream* da v2.1.0.
+
+## Atualizando
+
+A cada release do SoC, a plataforma passa a apontar para o pacote novo. Para trazer a atualização:
+
+```bash
+pio pkg update -g -p https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git
+```
+
+Na compilação seguinte, o PlatformIO baixa o `framework-azedinha` novo sozinho. Confira nas notas da release se o *bitstream* mudou; se mudou, grave o novo.
 
 Próximo passo: [Primeiro projeto](primeiro-projeto.md).
