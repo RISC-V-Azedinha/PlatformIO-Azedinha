@@ -57,7 +57,7 @@ O PlatformIO envia o programa para o *bootloader* do SoC, que precisa já estar 
 Com o SoC gravado, o *bootloader* fica esperando um programa pela UART (ou carrega o que estiver gravado no cartão microSD).
 
 !!! tip "Use o *bitstream* da mesma release"
-    A plataforma usa a HAL de uma release específica do SoC: a do pacote `framework-azedinha` que o `platform.json` indica (hoje, a v2.4.0). Grave o *bitstream* dessa release, porque a HAL conhece os periféricos e o mapa de memória daquele *hardware*. Quando o *hardware* não muda entre duas releases, as notas da mais nova avisam: a v2.2.0, por exemplo, usa o mesmo *bitstream* da v2.1.0.
+    A plataforma usa a HAL de uma release específica do SoC: a do pacote `framework-azedinha` que o `platform.json` indica (hoje, a v2.4.1). Grave o *bitstream* dessa release, porque a HAL conhece os periféricos e o mapa de memória daquele *hardware*. Quando o *hardware* não muda entre duas releases, as notas da mais nova avisam: a v2.2.0, por exemplo, usa o mesmo *bitstream* da v2.1.0.
 
 ## Atualizando
 

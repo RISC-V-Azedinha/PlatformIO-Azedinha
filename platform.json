@@ -12,7 +12,7 @@
     "type": "git",
     "url": "https://github.com/RISC-V-Azedinha/PlatformIO-Azedinha.git"
   },
-  "version": "0.4.0",
+  "version": "0.4.1",
   "frameworks": {
     "azedinha-baremetal": {
       "package": "framework-azedinha",
@@ -32,7 +32,7 @@
     "framework-azedinha": {
       "type": "framework",
       "optional": true,
-      "version": "https://github.com/RISC-V-Azedinha/RISC-V/releases/download/v2.4.0/framework-azedinha-2.4.0.tar.gz"
+      "version": "https://github.com/RISC-V-Azedinha/RISC-V/releases/download/v2.4.1/framework-azedinha-2.4.1.tar.gz"
     }
   }
 }
