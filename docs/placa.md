@@ -30,15 +30,15 @@ Não há memória *flash* para o programa: o *bootloader* o recebe pela UART (ou
 | Endereço base | Periférico | Interrupção (PLIC) | HAL |
 |---|---|---|---|
 | `0x10000000` | UART do console (USB, 921.600 baud) | 1 | [UART](hal/uart.md) |
-| `0x20000000` | GPIO: LEDs, chaves, botões, *displays*, LEDs RGB e Pmods | 4 | [GPIO](hal/gpio.md) |
-| `0x30000000` | VGA, 320 × 240 com 256 cores | — | [VGA](hal/vga.md) |
-| `0x40000000` | DMA | 2 | [DMA](hal/dma.md) |
-| `0x50000000` | CLINT: temporizador (`mtime`) e interrupção de software | (direto no núcleo) | [Temporizador](hal/temporizador.md) |
-| `0x60000000` | PLIC: interrupções externas | — | [Interrupções](hal/interrupcoes.md) |
-| `0x70000000` | Cartão microSD (SPI): boot, FAT e LittleFS | — | [Armazenamento](armazenamento.md) |
-| `0x90000000` | NPU, unidade de redes neurais INT8 | 3 | [NPU](hal/npu.md) |
-| `0xA0000000` | UART2, no Pmod JA (115.200 baud) | 5 | [UART](hal/uart.md) |
-| `0xB0000000` | Identificação do SoC (`sysid`) | — | [Identificação do SoC](hal/soc.md) |
+| `0x10001000` | UART2, no Pmod JA (115.200 baud) | 5 | [UART](hal/uart.md) |
+| `0x10002000` | GPIO: LEDs, chaves, botões, *displays*, LEDs RGB e Pmods | 4 | [GPIO](hal/gpio.md) |
+| `0x10003000` | Cartão microSD (SPI): boot, FAT e LittleFS | — | [Armazenamento](armazenamento.md) |
+| `0x10004000` | DMA | 2 | [DMA](hal/dma.md) |
+| `0x10005000` | CLINT: temporizador (`mtime`) e interrupção de software | (direto no núcleo) | [Temporizador](hal/temporizador.md) |
+| `0x10006000` | Identificação do SoC (`sysid`) | — | [Identificação do SoC](hal/soc.md) |
+| `0x10400000` | PLIC: interrupções externas | — | [Interrupções](hal/interrupcoes.md) |
+| `0x20000000` | VGA, 320 × 240 com 256 cores | — | [VGA](hal/vga.md) |
+| `0x20020000` | NPU, unidade de redes neurais INT8 | 3 | [NPU](hal/npu.md) |
 | `0xC0000000` | DDR2 de 128 MB, só na Nexys A7 | — | memória comum: o *linker* a usa sozinho |
 
 Os endereços e as interrupções vêm do `soc_config.h` do pacote; use as constantes (`SOC_UART_BASE`, `PLIC_SOURCE_DMA`…) em vez dos números. Um acesso a um endereço fora da tabela gera uma exceção de acesso, com o endereço no `mtval`.
