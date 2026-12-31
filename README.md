@@ -26,6 +26,8 @@ pio run -t upload -t monitor
 | *Frameworks* | `azedinha-baremetal` (HAL), `azedinha-freertos` (HAL e FreeRTOS) |
 | Compilador | `platformio/toolchain-riscv` (GCC 13.2, xPack) |
 | Envio | Pela UART, com o *bootloader* da placa (`upload_protocol = azedinha-uart`) |
+| Memória | Na Nexys A7, um programa que não cabe nos 254 KB da RAM é dividido com a DDR2 de 128 MB sozinho |
+| Armazenamento | FAT e LittleFS no cartão microSD, com chave-valor e relógio |
 
 **Documentação: <https://risc-v-azedinha.github.io/PlatformIO-Azedinha/>**: instalação, primeiro projeto, a placa, a HAL de cada periférico e o FreeRTOS.
 
@@ -46,8 +48,8 @@ pio run -t upload -t monitor
 ## Como funciona
 
 - **HAL, código de partida, *linker script*, FreeRTOS e `upload.py`** vêm do pacote `framework-azedinha`, gerado do repositório do SoC e anexado a cada release dele. O `platform.json` aponta para o pacote da release com que a plataforma foi testada.
-- **`builder/main.py`** compila (`-O2`, sem a biblioteca de partida do compilador), gera o `.bin` e chama o `upload.py`.
-- **`builder/frameworks/azedinha.py`** escolhe o que cada *framework* compila.
+- **`builder/main.py`** compila (`-O2`, sem a biblioteca de partida do compilador), gera o `.bin` (para a UART) e o `.img` (para o `/boot/app.img` do cartão) com o `mkimage.py` do pacote e chama o `upload.py`. A ligação passa pelo **`builder/liga.py`**, que divide entre a RAM e a DDR2 um programa que não cabe na RAM (`board_build.mem`).
+- **`builder/frameworks/azedinha.py`** escolhe o que cada *framework* compila, mais o armazenamento no cartão (FatFs, LittleFS, chave-valor e relógio), como biblioteca.
 
 Para testar uma HAL ainda não lançada, gere o pacote no repositório do SoC (`make pio-pacote`) e use no `platformio.ini`:
 
