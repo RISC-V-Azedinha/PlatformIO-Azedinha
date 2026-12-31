@@ -1,6 +1,6 @@
 # VGA
 
-A saída VGA mostra um *framebuffer* de **320×240 pixels**, ampliado para 640×480 no monitor. Cada pixel é um byte no formato RGB332 (3 bits de vermelho, 3 de verde e 2 de azul), e a memória de vídeo é mapeada a partir de `0x3000_0000`: o pixel (x, y) fica no endereço `y × 320 + x`. O hardware está descrito em [VGA](https://risc-v-azedinha.github.io/RISC-V/latest/perifericos/vga/).
+A saída VGA mostra um *framebuffer* de **320×240 pixels**, ampliado para 640×480 no monitor. Cada pixel é um byte no formato RGB332 (3 bits de vermelho, 3 de verde e 2 de azul), e a memória de vídeo é mapeada a partir de `0x2000_0000`: o pixel (x, y) fica no endereço `y × 320 + x`. O hardware está descrito em [VGA](https://risc-v-azedinha.github.io/RISC-V/latest/perifericos/vga/).
 
 ## Referência
 

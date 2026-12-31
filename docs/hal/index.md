@@ -1,6 +1,6 @@
 # Visão geral da HAL
 
-A **HAL** (*Hardware Abstraction Layer*) é a camada de software que esconde os registradores dos periféricos atrás de funções em C. Em vez de escrever num endereço como `0x2000_0104`, o programa chama `hal_leds_write(0x00FF)`. Ela vem no pacote `framework-azedinha` (pasta `bsp/`) e é ligada a todo programa compilado para a FPGA.
+A **HAL** (*Hardware Abstraction Layer*) é a camada de software que esconde os registradores dos periféricos atrás de funções em C. Em vez de escrever num endereço como `0x1000_2104`, o programa chama `hal_leds_write(0x00FF)`. Ela vem no pacote `framework-azedinha` (pasta `bsp/`) e é ligada a todo programa compilado para a FPGA.
 
 ## Organização
 
