@@ -18,11 +18,12 @@ O que um programa tem à disposição no SoC RISC-V Azedinha. Os detalhes de *ha
 
 | Região | Endereço | Tamanho |
 |---|---|---|
-| Boot ROM (*bootloader*) | `0x00000000` | 4 KB |
-| RAM | `0x80000000` | 256 KB, dos quais os 2 primeiros são do *bootloader* |
+| Boot ROM (*bootloader*) | `0x00000000` | 8 KB |
+| RAM | `0x80000000` | 256 KB em 4 bancos, latência fixa; os 2 primeiros KB são do *bootloader* |
 | Seu programa | `0x80000800` | até 254 KB: código, dados, `.bss`, *heap* do FreeRTOS e pilha |
+| DDR2 (só na Nexys A7) | `0xC0000000` | 128 MB, com *cache* de 8 KB; os programas que não cabem na RAM usam os primeiros 127 MB, e o último é do estágio 2 do boot |
 
-Não há memória *flash* para o programa: o *bootloader* o recebe pela UART (ou do cartão microSD) e o copia para a RAM a cada *reset*.
+Não há memória *flash* para o programa: o *bootloader* o recebe pela UART (ou do cartão microSD) e o grava na memória a cada *reset*. Um programa grande é dividido entre a RAM e a DDR2 sozinho ([Configuração](comecando/configuracao.md#programa-dividido-entre-a-ram-e-a-ddr2-nexys-a7)). O conteúdo da DDR2 sobrevive ao *reset* do processador e só se perde quando a placa é desligada ou a FPGA é gravada de novo.
 
 ## Mapa de memória
 
@@ -34,9 +35,11 @@ Não há memória *flash* para o programa: o *bootloader* o recebe pela UART (ou
 | `0x40000000` | DMA | 2 | [DMA](hal/dma.md) |
 | `0x50000000` | CLINT: temporizador (`mtime`) e interrupção de software | (direto no núcleo) | [Temporizador](hal/temporizador.md) |
 | `0x60000000` | PLIC: interrupções externas | — | [Interrupções](hal/interrupcoes.md) |
-| `0x70000000` | Cartão microSD (SPI), usado pelo *bootloader* | — | — |
+| `0x70000000` | Cartão microSD (SPI): boot, FAT e LittleFS | — | [Armazenamento](armazenamento.md) |
 | `0x90000000` | NPU, unidade de redes neurais INT8 | 3 | [NPU](hal/npu.md) |
 | `0xA0000000` | UART2, no Pmod JA (115.200 baud) | 5 | [UART](hal/uart.md) |
+| `0xB0000000` | Identificação do SoC (`sysid`) | — | [Identificação do SoC](hal/soc.md) |
+| `0xC0000000` | DDR2 de 128 MB, só na Nexys A7 | — | memória comum: o *linker* a usa sozinho |
 
 Os endereços e as interrupções vêm do `soc_config.h` do pacote; use as constantes (`SOC_UART_BASE`, `PLIC_SOURCE_DMA`…) em vez dos números. Um acesso a um endereço fora da tabela gera uma exceção de acesso, com o endereço no `mtval`.
 
