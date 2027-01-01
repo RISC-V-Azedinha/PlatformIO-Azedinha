@@ -115,6 +115,9 @@ nav:
       - Interrupções: hal/interrupcoes.md
       - Sincronização: hal/sincronizacao.md
       - DMA: hal/dma.md
+      - SPI: hal/spi.md
+      - I²C: hal/i2c.md
+      - PWM: hal/pwm.md
       - VGA: hal/vga.md
       - NPU: hal/npu.md
       - Aritmética: hal/aritmetica.md
