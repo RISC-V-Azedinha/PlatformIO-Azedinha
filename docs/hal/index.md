@@ -12,6 +12,9 @@ A **HAL** (*Hardware Abstraction Layer*) é a camada de software que esconde os 
 | `hal/hal_timer.h` | [Temporizador](temporizador.md) (CLINT): contagem de ciclos, atrasos e interrupção periódica |
 | `hal/hal_irq.h`, `hal/hal_plic.h`, `irq/irq_dispatch.c` | [Interrupções](interrupcoes.md): CSRs, PLIC e o tratador central |
 | `hal/hal_dma.h` | [DMA](dma.md): cópias de memória e transferências para portas FIFO |
+| `hal/hal_spi.h` | [SPI](spi.md): acelerômetro e Pmod JB, bloqueante, por interrupção ou pelo DMA |
+| `hal/hal_i2c.h` | [I²C](i2c.md): sensor de temperatura e Pmod JC |
+| `hal/hal_pwm.h` | [PWM](pwm.md): 4 saídas no Pmod JD e o áudio |
 | `hal/hal_vga.h` | [VGA](vga.md): *framebuffer* de 320×240 |
 | `hal/hal_npu.h` | [NPU](npu.md): uso básico e programas de descritores |
 | `hal/hal_soc.h` | [Identificação do SoC](soc.md): versão, núcleo e periféricos do *bitstream* |

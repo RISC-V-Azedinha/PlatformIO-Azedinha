@@ -36,6 +36,9 @@ Não há memória *flash* para o programa: o *bootloader* o recebe pela UART (ou
 | `0x10004000` | DMA | 2 | [DMA](hal/dma.md) |
 | `0x10005000` | CLINT: temporizador (`mtime`) e interrupção de software | (direto no núcleo) | [Temporizador](hal/temporizador.md) |
 | `0x10006000` | Identificação do SoC (`sysid`) | — | [Identificação do SoC](hal/soc.md) |
+| `0x10007000` | SPI: acelerômetro da placa e Pmod JB | 6 | [SPI](hal/spi.md) |
+| `0x10008000` | I²C: sensor de temperatura da placa e Pmod JC | 7 | [I²C](hal/i2c.md) |
+| `0x10009000` | Temporizador com 4 saídas PWM (Pmod JD e áudio) | 8 | [PWM](hal/pwm.md) |
 | `0x10400000` | PLIC: interrupções externas | — | [Interrupções](hal/interrupcoes.md) |
 | `0x20000000` | VGA, 320 × 240 com 256 cores | — | [VGA](hal/vga.md) |
 | `0x20020000` | NPU, unidade de redes neurais INT8 | 3 | [NPU](hal/npu.md) |
@@ -54,6 +57,9 @@ Os endereços e as interrupções vêm do `soc_config.h` do pacote; use as const
 | 2 LEDs RGB (LD16 e LD17) | `hal_rgb_set(RGB_LD16, r, g, b)` |
 | 4 conectores Pmod (JA a JD) | `hal_gpio_set_dir`, `hal_gpio_write`, `hal_gpio_read` |
 | Saída VGA | `hal_vga_plot`, `hal_vga_rect`, `hal_vga_clear` |
+| Acelerômetro ADXL362 (SPI) | `hal_spi_transfer(&hal_spi0, …)` com o *chip select* 0 |
+| Sensor de temperatura ADT7420 (I²C, `0x4B`) | `hal_i2c_write_read(&hal_i2c0, 0x4B, …)` |
+| Saída de áudio (conector de fone) | `hal_pwm_start(HAL_PWM_AUDIO)`, com o canal 0 do PWM |
 | USB-UART | `hal_uart_puts`, `hal_uart_getc`; com interrupção, `hal_uart_dev_read` |
 | Botão central (BTNC) | *Reset* do SoC: o *bootloader* volta a esperar um programa (ou carrega o do cartão) |
 
